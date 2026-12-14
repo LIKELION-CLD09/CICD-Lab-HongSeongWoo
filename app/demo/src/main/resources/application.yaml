@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: demo
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  version: ${APP_VERSION:v1}
+  color: ${APP_COLOR:blue}
