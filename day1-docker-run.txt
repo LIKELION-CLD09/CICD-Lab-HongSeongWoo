@@ -1,0 +1,26 @@
+# 1. Blue 슬롯 실행 (v1, 호스트 8081 -> 컨테이너 8080)
+docker run -d \
+  --name app-blue \
+  --network bg-net \
+  -p 8081:8080 \
+  -e APP_COLOR=blue \
+  -e APP_VERSION=v1 \
+  my-app:v1
+
+# 2. Green 슬롯 실행 (v2, 호스트 8082 -> 컨테이너 8080)
+docker run -d \
+  --name app-green \
+  --network bg-net \
+  -p 8082:8080 \
+  -e APP_COLOR=green \
+  -e APP_VERSION=v2 \
+  my-app:v2
+
+# 3. nginx 리버스 프록시 실행
+docker run -d \
+  --name bg-nginx \
+  --network bg-net \
+  -p 80:80 \
+  -v "$PWD/deploy/nginx/nginx.conf.d:/etc/nginx:rw" \
+  -v "$PWD/deploy/nginx/service-env.inc.d:/etc/nginx/conf.d:rw" \
+  nginx:alpine
