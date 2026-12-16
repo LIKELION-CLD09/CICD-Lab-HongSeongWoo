@@ -30,7 +30,7 @@ public class VersionController {
         response.put("version", appVersion);
         response.put("color", appColor);
         response.put("message", "Hello from Spring Boot Blue-Green Lab!");
-	response.put("message", "Hello from v2 Release!");
+	//response.put("message", "Hello from v2 Release!");
         response.put("hostname", hostname);
         response.put("timestamp", LocalDateTime.now().toString());
         return response;
