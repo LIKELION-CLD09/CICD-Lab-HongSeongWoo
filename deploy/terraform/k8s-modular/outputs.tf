@@ -7,5 +7,5 @@ output "deployed_service" {
 }
 
 output "test_command" {
-  value = "curl -H \"Host: ${module.spring_app.ingress_host}\" http://$(minikube ip)/api/version"
+  value = "curl -H \"Host: ${module.spring_app.ingress_host}\" http://localhost/api/version"
 }
