@@ -43,7 +43,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: junit-test-report
-          path: app/build/reports/tests/test/
+          path: app/demo/build/reports/tests/test/
           retention-days: 7
 
       - name: 6. 실행 가능한 Boot JAR 빌드 확인
