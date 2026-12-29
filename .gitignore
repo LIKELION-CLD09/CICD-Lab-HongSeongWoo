@@ -53,3 +53,5 @@ docker-data/
 *.tfvars
 !*.tfvars.example
 .terraform.lock.hcl
+
+deploy/k8s/patch-sa.json
